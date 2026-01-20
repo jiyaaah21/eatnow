@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EatNow-store </title>
+    <style>
+        * { margin: 0; padding: 6; box-sizing: border-box;}
+       .main {  max-width: 1500px; margin: 0 auto;padding: 30px; }
+        header {display: flex; justify-content: space-between; align-items: center; padding: 30px 5%; border-bottom: 1px solid #ddd; position: sticky; top: 0; background: rgb(235, 241, 144); z-index: 100; }
+        .logo {font-size: 36px; font-weight: 900; color: #1c0344;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .cart-box { background: #02490eab; color: white; padding: 10px 20px; border-radius: 8px; font-weight: bold; }
+        body { background-color: #f8f8f8;}
+        .section-title{padding-top: 30px;}
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 30px 0; }
+
+        .card { 
+                border: 1px solid #eee; 
+                padding: 12px; 
+                border-radius: 12px; 
+                width: auto; 
+                transition: 0.3s; 
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background-color: #f2f7c4e6;
+                border-color: #404402; }
+        .card:hover { box-shadow: 0 5px 35px #fa2c2ce6; }
+        .card img { width: 100%; border-radius: 8px; }
+        .add-btn { width: 100%; padding: 8px; background: #d60606; border: 1px solid #cf1919ab; color: #f8f7f5; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .add-btn:hover { background: hsl(0, 92%, 29%); color: rgb(241, 255, 255); }
+
+        .checkout-section { background: #f9f9f9;padding-top: 60px; padding: 30px; border-radius: 15px; border: 1px dashed #ccc; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+        .place-order-btn { width: 100%; padding: 15px; background:  #b30b0b; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; }       
+        .place-order-btn:hover { background: #052401c9; }
+@media (max-width: 600px) {
+    header {
+        padding: 10px 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .cart-box {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin-left: 5px;
+    }
+
+    .card h4 {
+        font-size: 14px; 
+    }
+
+    .checkout-section {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+.slideshow-container {
+    max-width: 100%;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+    height: 500px;
+}
+
+
+.mySlides {
+    display: none;
+}
+
+.mySlides img {
+    height: 500px; 
+    object-fit: cover;
+}
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+@media (max-width: 600px) {
+    .mySlides img {
+        height: 180px; 
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Eat Now🕓</div>
+      
+        <a href="cart.html" style="text-decoration: none;">
+    <div class="cart-box">My Cart: <span id="cart-count">0</span> items</div>
+</a>
+    </header>
+    <div class="slideshow-container">
+    <div class="mySlides fade">
+        <img src="banner1.jfif" style="width:100%">
+    </div>
+
+    <div class="mySlides fade">
+        <img src="banner2.jfif" style="width:100%">
+    </div>
+     <div class="mySlides fade">
+        <img src="banner3.jpg" style="width:100%">
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+<br>
+    <div class="main">
+    <h2 class="section-title">🥛 Dairy & Breakfast</h2>
+    <div class="product-grid">
+        <div class="card">
+            <img src="milk.jfif" alt="Milk">
+            <h4>Amul Milk</h4>
+            <p>₹27</p>
+            <button class="add-btn" onclick="addToCart('Amul Milk', 27)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="paneer.jfif" alt="Paneer">
+            <h4>Fresh Paneer</h4>
+            <p>₹23</p>
+            <button class="add-btn" onclick="addToCart('Fresh Paneer', 23)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="butter.jfif" alt="Butter">
+            <h4>Amul Butter</h4>
+            <p>₹80</p>
+            <button class="add-btn" onclick="addToCart('Amul Butter', 80)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="cheese.jfif" alt="Green Moong">
+            <h4>Cheese</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="cc.jfif" alt="Green Moong">
+            <h4>Cheddar cheese</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="mc.jfif" alt="Green Moong">
+            <h4>Mozarella Cheese</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="dahi.jfif" alt="Green Moong">
+            <h4>Dahi</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="yoghurt.jfif" alt="Green Moong">
+            <h4>Greek yoghurt</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="hc.jfif" alt="Green Moong">
+            <h4>Heavy cream</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="cookies.jfif" alt="Green Moong">
+            <h4>
+                cookies
+            </h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="rusk.jfif" alt="Green Moong">
+            <h4>Rusk</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="wb.jfif" alt="Green Moong">
+            <h4>Wheat bread</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="kellogs.jfif" alt="Green Moong">
+            <h4>Kellog's</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="chocos.jfif" alt="Green Moong">
+            <h4>Chocos</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+
+
+
+
+    </div>
+
+    
+    <h2 class="section-title"> 🌶️ Masala & Spices</h2>
+    <div class="product-grid">
+        <div class="card">
+            <img src="gmasala.jfif" alt="Garam Masala">
+            <h4>Garam Masala</h4>
+            <p>₹20</p>
+            <button class="add-btn" onclick="addToCart('Garam Masala', 20)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="haldi.jfif" alt="Turmeric">
+            <h4>Turmeric (Haldi)</h4>
+            <p>₹23</p>
+            <button class="add-btn" onclick="addToCart('Turmeric', 23)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="cardamom_medium.webp" alt="Chilli">
+            <h4>Elaichi </h4>
+            <p>₹29</p>
+            <button class="add-btn" onclick="addToCart('Red Chilli Powder', 29)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="methi.webp" alt="Chilli">
+            <h4>Kasuri Methi</h4>
+            <p>₹29</p>
+            <button class="add-btn" onclick="addToCart('Red Chilli Powder', 29)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="dalchini.avif" alt="Chilli">
+            <h4>Cinnamon / Dalachini</h4>
+            <p>₹29</p>
+            <button class="add-btn" onclick="addToCart('Red Chilli Powder', 29)">ADD</button>
+        </div><div class="card">
+            <img src="saunf.webp" alt="Chilli">
+            <h4>Saunf</h4>
+            <p>₹29</p>
+            <button class="add-btn" onclick="addToCart('Red Chilli Powder', 29)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="ajwain.avif" alt="Chilli">
+            <h4>Ajwain</h4>
+            <p>₹29</p>
+            <button class="add-btn" onclick="addToCart('Red Chilli Powder', 29)">ADD</button>
+        </div>
+    </div>
+
+   
+
+    <h2 class="section-title">🍲 Pulses & Grains</h2>
+    <div class="product-grid">
+        <div class="card">
+            <img src="moong.jfif" alt="Green Moong">
+            <h4>Green Moong</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="toor.jfif" alt="Toor Dal">
+            <h4>Toor Dal</h4>
+            <p>₹23</p>
+            <button class="add-btn" onclick="addToCart('Toor Dal', 23)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="masoor.jfif" alt="Masoor">
+            <h4>Masoor Dal</h4>
+            <p>₹23</p>
+            <button class="add-btn" onclick="addToCart('Masoor Dal', 23)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="blackl.webp" alt="Green Moong">
+            <h4>Beluga lentils</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="chawli.webp" alt="Green Moong">
+            <h4>Chawli</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="rajma.webp" alt="Green Moong">
+            <h4>Rajma</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="chickpeas.webp" alt="Green Moong">
+            <h4>Chickpeas / kabuli chana</h4>
+            <p>₹40</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="bcp.webp" alt="Green Moong">
+            <h4>Kala chana</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="hog.webp" alt="Green Moong">
+            <h4>Horse gram</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="crb.webp" alt="Green Moong">
+            <h4>Cranberry beans</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="dgp.webp" alt="Green Moong">
+            <h4>Dried green peas</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="quinoa.jpg" alt="Green Moong">
+            <h4>Quinoa</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div><div class="card">
+            <img src="hog2.webp" alt="Green Moong">
+            <h4>Horse gram</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+        <div class="card">
+            <img src="edamame.jpg" alt="Green Moong">
+            <h4>Edamame</h4>
+            <p>₹39</p>
+            <button class="add-btn" onclick="addToCart('Green Moong', 39)">ADD</button>
+        </div>
+
+
+    </div>
+
+    
+</div>
+        
+        <div class="checkout-section">
+            <h3>Delivery Details</h3>
+            <form id="orderForm">
+                <input type="text" id="custName" placeholder="Enter Your Full Name" required>
+                <textarea id="custAddress" placeholder="Enter Full Delivery Address" rows="3" required></textarea>
+                <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        //Cart
+        let cart = JSON.parse(localStorage.getItem('blinkit_cart')) || [];
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        // Add to Cart
+        function addToCart(pName, pPrice) {
+            console.log("Adding:", pName); 
+            cart.push({ name: pName, price: pPrice });
+            localStorage.setItem('blinkit_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if(cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const orderData = {
+                customerName: document.getElementById('custName').value,
+                customerAddress: document.getElementById('custAddress').value,
+                items: cart,
+                orderDate: new Date().toLocaleString()
+            };
+
+     
+            let allOrders = JSON.parse(localStorage.getItem('admin_orders')) || [];
+            allOrders.push(orderData);
+            localStorage.setItem('admin_orders', JSON.stringify(allOrders));
+
+            alert("Success! Order placed for " + orderData.customerName);
+            
+            // Clear Cart (Order ke baad)
+            cart = [];
+            localStorage.removeItem('blinkit_cart');
+            updateCartUI();
+            this.reset();
+        });
+        let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+    showSlides(slideIndex += n);
+}
+
+function showSlides(n) {
+    let i;
+    let slides = document.getElementsByClassName("mySlides");
+    if (n > slides.length) {slideIndex = 1}    
+    if (n < 1) {slideIndex = slides.length}
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+    }
+    slides[slideIndex-1].style.display = "block";  
+}
+
+setInterval(() => {
+    plusSlides(1);
+}, 5000);
+
+        // Ui ka intialization
+        updateCartUI();
+    </script>
+</body>
+</html>

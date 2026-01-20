@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart - Blinkit Clone</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        .main { max-width: 800px; margin: 50px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #0c831f; margin-bottom: 20px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid #eee; }
+        .item-info h4 { margin-bottom: 5px; }
+        .total-section { margin-top: 20px; text-align: right; font-size: 20px; font-weight: bold; }
+        .btn-group { margin-top: 30px; display: flex; gap: 10px; }
+        .back-btn { padding: 10px 20px; background: #eee; border-radius: 8px; text-decoration: none; color: #333; }
+        .checkout-btn { padding: 10px 20px; background: #0c831f; color: white; border-radius: 8px; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <h1>Your Cart Items</h1>
+        <div id="cart-list">
+            </div>
+
+        <div class="total-section">
+            Total: ₹<span id="cart-total">0</span>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.html" class="back-btn">Back to Shop</a>
+            <a href="index.html#orderForm" class="checkout-btn">Go to Checkout</a>
+        </div>
+    </div>
+
+    <script>
+        function loadCart() {
+            // Get data from the same "locker" name used in index.html
+            const cart = JSON.parse(localStorage.getItem('blinkit_cart')) || [];
+            const cartList = document.getElementById('cart-list');
+            const totalDisplay = document.getElementById('cart-total');
+            
+            let total = 0;
+            cartList.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartList.innerHTML = "<p>Your cart is empty!</p>";
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartList.innerHTML += `
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <h4>${item.name}</h4>
+                                <p>Price: ₹${item.price}</p>
+                            </div>
+                            <button onclick="removeItem(${index})" style="color:red; cursor:pointer; background:none; border:none;">Remove</button>
+                        </div>
+                    `;
+                });
+            }
+            totalDisplay.innerText = total;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('blinkit_cart')) || [];
+            cart.splice(index, 1); // Remove the item at this position
+            localStorage.setItem('blinkit_cart', JSON.stringify(cart));
+            loadCart(); // Refresh the page list
+        }
+
+        window.onload = loadCart;
+    </script>
+</body>
+</html>
